@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotlight 3 • Further Reading Practice (стр. 86) — 20 Игр</title>
+<style>
+  :root {
+    --bg1: #ff9a9e;
+    --bg2: #fecfef;
+    --bg3: #a1c4fd;
+    --card: #ffffff;
+    --ink: #24293e;
+    --muted: #5a6482;
+    --primary: #ff5e7e;
+    --secondary: #4a6cf7;
+    --accent: #f6b93b;
+    --green: #2ecc71;
+    --purple: #8e44ad;
+    --border: #e3e8f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 35%, #a1c4fd 75%, #c2e9fb 100%);
+    min-height: 100vh;
+    color: var(--ink);
+    padding: 16px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 960px;
+    background: var(--card);
+    border-radius: 26px;
+    box-shadow: 0 18px 45px rgba(36, 41, 62, 0.22);
+    border: 3px solid #fff;
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #5f27cd 0%, #341f97 50%, #2e86de 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+    position: relative;
+  }
+  .badge {
+    display: inline-block;
+    background: linear-gradient(90deg, #ffdd59, #ff9f43);
+    color: #1e272e;
+    font-weight: 800;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 8px;
+  }
+  .header h1 {
+    margin: 0;
+    font-size: 26px;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+  .header p {
+    margin: 6px 0 0;
+    font-size: 14px;
+    opacity: 0.94;
+  }
+
+  /* Верхняя панель управления и прогресса */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 20px;
+    background: #f5f7ff;
+    border-bottom: 2px solid var(--border);
+    align-items: center;
+    justify-content: space-between;
+  }
+  .stats-pill {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 800;
+    font-size: 14px;
+  }
+  .pill {
+    background: #fff;
+    border: 2px solid #dce3fa;
+    padding: 6px 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .pill.stars { border-color: #f6b93b; color: #b7791f; background: #fffbeb; }
+  .pill.done { border-color: #2ecc71; color: #1e8449; background: #eafaf1; }
+
+  .tool-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.15s, box-shadow 0.15s;
+    color: #fff;
+    background: var(--secondary);
+    box-shadow: 0 3px 0 rgba(0,0,0,0.15);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn:active { transform: translateY(1px); }
+  .btn.pink { background: linear-gradient(135deg, #ff5e7e, #ff3f6c); }
+  .btn.gold { background: linear-gradient(135deg, #f6b93b, #e58e26); color: #1e272e; }
+  .btn.green { background: linear-gradient(135deg, #2ecc71, #27ae60); }
+  .btn.purple { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+  .btn.gray { background: #6c7a9c; }
+
+  /* Сетка выбора 20 игр */
+  .games-nav {
+    padding: 14px 20px;
+    background: #eef2ff;
+    border-bottom: 2px solid var(--border);
+  }
+  .games-nav-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+  }
+  @media (max-width: 650px) {
+    .games-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+  .g-num-btn {
+    border: 2px solid #cfd8f6;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+    position: relative;
+  }
+  .g-num-btn.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+    transform: scale(1.06);
+  }
+  .g-num-btn.completed {
+    background: #d4efdf;
+    border-color: #27ae60;
+    color: #145a32;
+  }
+  .g-num-btn.completed.active {
+    background: #27ae60;
+    color: #fff;
+  }
+
+  /* Рабочая область */
+  .stage {
+    padding: 22px 26px 28px;
+    min-height: 360px;
+  }
+  .game-card {
+    background: #f9faff;
+    border: 2px solid #e1e7fa;
+    border-radius: 20px;
+    padding: 20px 22px;
+  }
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 2px dashed #dce3fa;
+  }
+  .game-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #341f97;
+  }
+  .sound-tag {
+    background: #ffdd59;
+    color: #1e272e;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+  .game-desc {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+
+  /* Интерактивные элементы игр */
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .opt-card {
+    background: #fff;
+    border: 2.5px solid #d8e0fa;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    text-align: center;
+    transition: 0.15s;
+  }
+  .opt-card:hover {
+    border-color: var(--secondary);
+    background: #f0f4ff;
+  }
+  .opt-card.correct {
+    background: #d4efdf !important;
+    border-color: #27ae60 !important;
+    color: #145a32 !important;
+  }
+  .opt-card.wrong {
+    background: #fadbd8 !important;
+    border-color: #c0392b !important;
+    color: #78281f !important;
+  }
+
+  .prompt-banner {
+    background: linear-gradient(135deg, #eef2ff 0%, #f5e6ff 100%);
+    border: 2px solid #d5c8f7;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+    font-weight: 800;
+    color: #2c2157;
+  }
+
+  .spell-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #fff;
+    border: 2px solid #e1e7fa;
+    border-radius: 14px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+  .spell-input {
+    font-size: 18px;
+    font-weight: 800;
+    padding: 6px 12px;
+    border-radius: 10px;
+    border: 2px solid #bfc9f0;
+    width: 170px;
+    text-align: center;
+    outline: none;
+  }
+  .spell-input.ok { background: #d4efdf; border-color: #27ae60; color: #145a32; }
+  .spell-input.err { background: #fadbd8; border-color: #c0392b; color: #78281f; }
+
+  .feedback {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    min-height: 24px;
+  }
+
+  /* Модальные окна (Шпаргалка, Подарок, Сертификат) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(24, 28, 48, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff;
+    border-radius: 24px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 88vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    border: 3px solid #ffdd59;
+  }
+  .modal-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #eee;
+  }
+  .cheat-group {
+    background: #f7f9ff;
+    border: 2px solid #dfe6fc;
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .cheat-sound {
+    display: inline-block;
+    background: #5f27cd;
+    color: #fff;
+    font-weight: 800;
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .cheat-words {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .cheat-chip {
+    background: #fff;
+    border: 1.5px solid #c9d4f8;
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: 13.5px;
+    cursor: pointer;
+  }
+  .cheat-chip:hover { background: #fffbeb; border-color: #f6b93b; }
+  .cheat-text {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #2d3436;
+    background: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border-left: 4px solid #ff5e7e;
+  }
+
+  /* Сертификат */
+  .cert-frame {
+    background: linear-gradient(135deg, #fffdf5 0%, #fff4d4 100%);
+    border: 6px double #e58e26;
+    border-radius: 20px;
+    padding: 26px;
+    text-align: center;
+    position: relative;
+  }
+  .cert-title {
+    font-size: 30px;
+    font-weight: 900;
+    color: #b7580d;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .cert-name-input {
+    font-size: 22px;
+    font-weight: 800;
+    text-align: center;
+    border: none;
+    border-bottom: 2px dashed #b7580d;
+    background: transparent;
+    color: #24293e;
+    padding: 4px 12px;
+    margin: 10px 0;
+    width: 280px;
+    outline: none;
+  }
+
+  /* Подарок */
+  .gift-box-big {
+    font-size: 76px;
+    cursor: pointer;
+    display: inline-block;
+    transition: transform 0.2s;
+    user-select: none;
+  }
+  .gift-box-big:hover { transform: scale(1.12) rotate(-4deg); }
+  .medal-shelf {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .medal-item {
+    background: #fff9e6;
+    border: 2px solid #f6b93b;
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="badge">Spotlight 3 • Page 86 • Further Reading Practice</div>
+    <h1>🌈 Супер-тренажёр по чтению: 20 Игр!</h1>
+    <p>Звуки /aɪ/, /ɑː/, /ɜː/, /æ/ • Мини-рассказы про Марка, Маргарет и Ширли • Задания с. 86</p>
+  </div>
+
+  <div class="top-bar">
+    <div class="stats-pill">
+      <span class="pill stars">⭐ Звёзды: <span id="starCount">0</span> / 200</span>
+      <span class="pill done">🏆 Игр пройдено: <span id="doneCount">0</span> / 20</span>
+    </div>
+    <div class="tool-btns">
+      <button class="btn purple" id="openCheatBtn">📚 Шпаргалка (RU)</button>
+      <button class="btn gold" id="openGiftBtn">🎁 Подарок</button>
+      <button class="btn green" id="openCertBtn">🏅 Сертификат</button>
+      <button class="btn gray" id="musicBtn">🎵 Музыка: ВЫКЛ</button>
+    </div>
+  </div>
+
+  <div class="games-nav">
+    <div class="games-nav-title">Выбери игру (1 – 20):</div>
+    <div class="games-grid" id="gamesGrid"></div>
+  </div>
+
+  <div class="stage" id="stage"></div>
+</div>
+
+<!-- Модальное окно: Шпаргалка -->
+<div class="modal-backdrop" id="cheatModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#341f97;">📚 Шпаргалка на русском языке (с. 86)</h2>
+      <button class="btn pink" onclick="closeModal('cheatModal')">✖ Закрыть</button>
+    </div>
+    <p style="margin-top:0; color:#5a6482; font-size:14px;">Нажимай на любое слово, чтобы услышать правильное английское произношение!</p>
+    <div id="cheatContent"></div>
+  </div>
+</div>
+
+<!-- Модальное окно: Подарок -->
+<div class="modal-backdrop" id="giftModal">
+  <div class="modal-box" style="text-align:center;">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#b7791f;">🎁 Сундук с подарками</h2>
+      <button class="btn pink" onclick="closeModal('giftModal')">✖ Закрыть</button>
+    </div>
+    <div id="giftBody"></div>
+  </div>
+</div>
+
+<!-- Модальное окно: Сертификат -->
+<div class="modal-backdrop" id="certModal">
+  <div class="modal-box">
+    <div class="modal-top">
+      <h2 style="margin:0; color:#1e8449;">🏅 Именной сертификат</h2>
+      <button class="btn pink" onclick="closeModal('certModal')">✖ Закрыть</button>
+    </div>
+    <div class="cert-frame" id="certFrame">
+      <div style="font-size:44px;">🌟🏆🌟</div>
+      <div class="cert-title">Сертификат Знатока Чтения</div>
+      <p style="font-size:16px; margin:8px 0;">Настоящим награждается</p>
+      <input type="text" class="cert-name-input" id="studentName" placeholder="Впиши имя ученика">
+      <p style="font-size:15px; line-height:1.6; max-width:540px; margin:10px auto;">
+        за отличное прохождение 20 интерактивных игр по теме<br>
+        <strong>«Further Reading Practice» (Spotlight 3, стр. 86)</strong><br>
+        и освоение правил чтения звуков <strong>/aɪ/, /ɑː/, /ɜː/, /æ/</strong>!
+      </p>
+      <div style="font-size:18px; font-weight:800; color:#341f97; margin:12px 0;">
+        Набрано звёзд: <span id="certStars">0</span> / 200 • Пройдено игр: <span id="certGames">0</span> / 20
+      </div>
+      <div style="margin-top:14px;">
+        <button class="btn green" onclick="window.print()">🖨️ Распечатать / Сохранить в PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ================= ЗВУКОВОЙ ДВИЖОК (Web Audio + SpeechSynthesis) =================
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration, type = 'sine', vol = 0.08) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch (e) {}
+}
+
+function playSuccessSfx() {
+  playTone(523.25, 0.14, 'triangle', 0.12);
+  setTimeout(() => playTone(659.25, 0.14, 'triangle', 0.12), 110);
+  setTimeout(() => playTone(783.99, 0.24, 'triangle', 0.14), 220);
+}
+
+function playErrorSfx() {
+  playTone(220, 0.18, 'sawtooth', 0.08);
+  setTimeout(() => playTone(185, 0.24, 'sawtooth', 0.08), 140);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('musicBtn');
+  if (musicPlaying) {
+    musicPlaying = false;
+    clearInterval(musicTimer);
+    btn.textContent = '🎵 Музыка: ВЫКЛ';
+    btn.className = 'btn gray';
+  } else {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = '🎵 Музыка: ВКЛ';
+    btn.className = 'btn green';
+    const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+    let step = 0;
+    musicTimer = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(melody[step % melody.length], 0.28, 'sine', 0.035);
+      step++;
+    }, 450);
+  }
+}
+document.getElementById('musicBtn').onclick = toggleMusic;
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  u.rate = 0.88;
+  u.pitch = 1.05;
+  window.speechSynthesis.speak(u);
+}
+
+// ================= БАЗА МАТЕРИАЛОВ СО СТРАНИЦЫ 86 =================
+const cheatData = [
+  {
+    sound: "/aɪ/ — буквосочетание igh (читается как долгий «ай»)",
+    words: [
+      ["right", "правый / направо"],
+      ["light", "свет / лампочка"],
+      ["fight", "драться / бой"],
+      ["high", "высоко / высокий"],
+      ["sky", "небо"]
+    ],
+    rhymeEn: "Look left, look right. Look high up in the sky.",
+    rhymeRu: "Посмотри налево, посмотри направо. Посмотри высоко в небо."
+  },
+  {
+    sound: "/ɑː/ — буква a перед r (ar) и перед s+согл. (долгий «а-а»)",
+    words: [
+      ["dark", "темно / тёмный"],
+      ["start", "начинать"],
+      ["bath", "ванна"],
+      ["fast", "быстро / быстрый"],
+      ["carpet", "ковёр"],
+      ["glasses", "стаканы / очки"],
+      ["can't", "не могу / не может"],
+      ["at last", "наконец-то"],
+      ["Mark", "Марк"],
+      ["Margaret", "Маргарет"],
+      ["curtains", "шторы / занавески"]
+    ],
+    rhymeEn: "“Can you see the carpet under the bath?” says Margaret to Mark. “No, I can't,” says Mark. “It's very dark in here.” “Open the curtains,” says Margaret. “Oh, yes,” says Mark. “I can see the carpet now.” “At last!” says Margaret.",
+    rhymeRu: "«Ты видишь ковёр под ванной?» — говорит Маргарет Марку. «Нет, не вижу, — говорит Марк. — Здесь очень темно». «Открой шторы», — говорит Маргарет. «О, да, — говорит Марк. — Теперь я вижу ковёр». «Наконец-то!» — говорит Маргарет."
+  },
+  {
+    sound: "/ɜː/ — сочетания ir, ur (звук похож на «ё» в слове «мёд», без р)",
+    words: [
+      ["skirt", "юбка"],
+      ["shirt", "рубашка"],
+      ["Shirley", "Ширли"],
+      ["T-shirt", "футболка"],
+      ["dirty", "грязный"],
+      ["turn", "поворачивать"],
+      ["curtain", "штора / занавеска"]
+    ],
+    rhymeEn: "“Look at your dirty skirt, Shirley!” Mum says. “Look at your dirty T-shirt! No, Shirley, don't go near the curtains. Oh, no. Now the curtains are dirty, too!”",
+    rhymeRu: "«Посмотри на свою грязную юбку, Ширли! — говорит мама. — Посмотри на свою грязную футболку! Нет, Ширли, не подходи к шторам. О нет. Теперь и шторы тоже грязные!»"
+  },
+  {
+    sound: "/æ/ — буква a в закрытом слоге (широкий «э»)",
+    words: [
+      ["an", "артикль"],
+      ["and", "и"],
+      ["apple", "яблоко"],
+      ["that", "та / тот / та самая"],
+      ["black", "чёрный"],
+      ["hat", "шляпа"],
+      ["stand", "стоять"],
+      ["glad", "рад / довольный"],
+      ["bag", "сумка / портфель"],
+      ["lamp", "лампа"]
+    ],
+    rhymeEn: "Put on that / Put on that black hat / Put on that black hat and stand / Put on that black hat and stand next to / Put on that black hat and stand next to the lamp.",
+    rhymeRu: "Надень ту / Надень ту чёрную шляпу / Надень ту чёрную шляпу и встань / Надень ту чёрную шляпу и встань рядом / Надень ту чёрную шляпу и встань рядом с лампой."
+  }
+];
+
+// ================= 20 ИНТЕРАКТИВНЫХ ИГР =================
+const games = [
+  {
+    id: 1,
+    sound: "/aɪ/",
+    title: "Игра 1: Найди звук /aɪ/ (igh)",
+    desc: "Выбери слово со страницы 86, в котором есть звук /aɪ/:",
+    type: "choice",
+    prompt: "Звук /aɪ/ (как в слове sky)",
+    options: ["light 💡", "carpet 🧶", "skirt 👗", "lamp 🛋️"],
+    answer: "light 💡"
+  },
+  {
+    id: 2,
+    sound: "/ɑː/",
+    title: "Игра 2: Найди долгий звук /ɑː/",
+    desc: "В каком слове гласная читается как долгий звук /ɑː/ (как в слове Mark)?",
+    type: "choice",
+    prompt: "Звук /ɑː/",
+    options: ["shirt 👔", "bath 🛁", "black ⬛", "high ⬆️"],
+    answer: "bath 🛁"
+  },
+  {
+    id: 3,
+    sound: "/ɜː/",
+    title: "Игра 3: Поймай звук /ɜː/ (ir / ur)",
+    desc: "Выбери слово со звуком /ɜː/ из рассказа про девочку Ширли:",
+    type: "choice",
+    prompt: "Звук /ɜː/",
+    options: ["dirty 🐾", "glasses 🥛", "apple 🍎", "right ➡️"],
+    answer: "dirty 🐾"
+  },
+  {
+    id: 4,
+    sound: "/æ/",
+    title: "Игра 4: Широкий звук /æ/",
+    desc: "В каком слове буква «a» читается как широкий звук /æ/ (как в слове hat)?",
+    type: "choice",
+    prompt: "Звук /æ/",
+    options: ["glad 😊", "fast ⚡", "turn 🔄", "fight 🥊"],
+    answer: "glad 😊"
+  },
+  {
+    id: 5,
+    sound: "Упр. 2 (с. 86)",
+    title: "Игра 5: Секретные буквы (Упр. 2 со с. 86)",
+    desc: "Впиши пропущенные буквы в слова из упражнения 2 на странице 86 и проверь!",
+    type: "ex2_spell"
+  },
+  {
+    id: 6,
+    sound: "Аудирование",
+    title: "Игра 6: Угадай слово на слух",
+    desc: "Нажми кнопку «🔊 Послушать слово» и выбери то, что сказал диктор:",
+    type: "audio_choice",
+    sayWord: "curtains",
+    prompt: "Нажми 🔊 и выбери услышанное слово!",
+    options: ["carpet", "curtains", "glasses", "T-shirt"],
+    answer: "curtains"
+  },
+  {
+    id: 7,
+    sound: "/aɪ/ • Текст",
+    title: "Игра 7: Закончи стишок про небо (/aɪ/)",
+    desc: "Вспомни строчку со страницы 86: «Look left, look right. Look high up in the ...»",
+    type: "choice",
+    prompt: "Look left, look right. Look high up in the ___ .",
+    options: ["sky 🌤️", "bath 🛁", "lamp 💡", "bag 🎒"],
+    answer: "sky 🌤️"
+  },
+  {
+    id: 8,
+    sound: "/ɑː/ • История",
+    title: "Игра 8: Что искал Марк под ванной?",
+    desc: "Вспомни диалог Маргарет и Марка: «Can you see the ... under the bath?»",
+    type: "choice",
+    prompt: "«Can you see the ___ under the bath?»",
+    options: ["carpet (ковёр)", "black hat (чёрную шляпу)", "apple (яблоко)", "shirt (рубашку)"],
+    answer: "carpet (ковёр)"
+  },
+  {
+    id: 9,
+    sound: "/ɑː/ • История",
+    title: "Игра 9: Почему Марк не видел ковёр?",
+    desc: "Что ответил Марк Маргарет, когда в комнате было темно?",
+    type: "choice",
+    prompt: "It's very ___ in here!",
+    options: ["dark (темно)", "dirty (грязно)", "high (высоко)", "glad (радостно)"],
+    answer: "dark (темно)"
+  },
+  {
+    id: 10,
+    sound: "/ɑː/ • История",
+    title: "Игра 10: Что попросила сделать Маргарет?",
+    desc: "Чтобы стало светло, Маргарет сказала Марку: «Open the ...»",
+    type: "choice",
+    prompt: "«Open the ___ ,» says Margaret.",
+    options: ["curtains (шторы)", "glasses (стаканы)", "bag (сумку)", "bath (ванну)"],
+    answer: "curtains (шторы)"
+  },
+  {
+    id: 11,
+    sound: "/ɜː/ • История",
+    title: "Игра 11: Что испачкала девочка Ширли?",
+    desc: "Мама сказала Ширли: «Look at your dirty skirt! Look at your dirty ...»",
+    type: "choice",
+    prompt: "Look at your dirty ___ !",
+    options: ["T-shirt (футболку)", "black hat (чёрную шляпу)", "carpet (ковёр)", "apple (яблоко)"],
+    answer: "T-shirt (футболку)"
+  },
+  {
+    id: 12,
+    sound: "/ɜː/ • История",
+    title: "Игра 12: Куда мама запретила подходить Ширли?",
+    desc: "«No, Shirley, don't go near the ...» — Но Ширли не послушалась, и они тоже испачкались!",
+    type: "choice",
+    prompt: "«No, Shirley, don't go near the ___ .»",
+    options: ["curtains (шторам)", "lamp (лампе)", "bath (ванне)", "light (лампочке)"],
+    answer: "curtains (шторам)"
+  },
+  {
+    id: 13,
+    sound: "/æ/ • Снежный ком",
+    title: "Игра 13: Собери стишок «Снежный ком» (/æ/)",
+    desc: "Чем заканчивается последняя строчка: «Put on that black hat and stand next to the ...»",
+    type: "choice",
+    prompt: "Put on that black hat and stand next to the ___ .",
+    options: ["lamp (лампой)", "sky (небом)", "bath (ванной)", "skirt (юбкой)"],
+    answer: "lamp (лампой)"
+  },
+  {
+    id: 14,
+    sound: "Лишнее слово",
+    title: "Игра 14: Найди лишний звук (/aɪ/)",
+    desc: "Три слова читаются со звуком /aɪ/, а одно — по-другому. Найди лишнее!",
+    type: "choice",
+    prompt: "Найди лишнее слово: right, light, high, shirt",
+    options: ["shirt (звук /ɜː/)", "right", "light", "high"],
+    answer: "shirt (звук /ɜː/)"
+  },
+  {
+    id: 15,
+    sound: "Лишнее слово",
+    title: "Игра 15: Найди лишний звук (/æ/)",
+    desc: "Три слова имеют короткий звук /æ/, а одно — долгий /ɑː/. Найди лишнее!",
+    type: "choice",
+    prompt: "Найди лишнее слово: hat, bag, lamp, fast",
+    options: ["fast (звук /ɑː/)", "hat", "bag", "lamp"],
+    answer: "fast (звук /ɑː/)"
+  },
+  {
+    id: 16,
+    sound: "Переводчик",
+    title: "Игра 16: Переведи слово «glasses»",
+    desc: "Как переводится слово «glasses» из списка со звуком /ɑː/ на стр. 86?",
+    type: "choice",
+    prompt: "glasses",
+    options: ["стаканы / очки", "шторы", "ковёр", "шляпа"],
+    answer: "стаканы / очки"
+  },
+  {
+    id: 17,
+    sound: "Переводчик",
+    title: "Игра 17: Переведи фразу «At last!»",
+    desc: "Что воскликнула Маргарет в конце рассказа, когда Марк увидел ковёр?",
+    type: "choice",
+    prompt: "“At last!” says Margaret.",
+    options: ["Наконец-то!", "Осторожно!", "Посмотри направо!", "Не подходи!"],
+    answer: "Наконец-то!"
+  },
+  {
+    id: 18,
+    sound: "Аудирование",
+    title: "Игра 18: Послушай и найди одежду",
+    desc: "Нажми «🔊 Послушать слово» и выбери правильный перевод:",
+    type: "audio_choice",
+    sayWord: "skirt",
+    prompt: "Нажми 🔊 и выбери перевод услышанного слова!",
+    options: ["юбка (skirt)", "рубашка (shirt)", "шляпа (hat)", "ковёр (carpet)"],
+    answer: "юбка (skirt)"
+  },
+  {
+    id: 19,
+    sound: "Анаграмма",
+    title: "Игра 19: Собери слово из букв (c - a - r - p - e - t)",
+    desc: "Напиши английское слово «ковёр» из букв: p, r, a, c, t, e",
+    type: "single_input",
+    prompt: "Буквы: p - r - a - c - t - e (ковёр)",
+    answer: "carpet"
+  },
+  {
+    id: 20,
+    sound: "Финал!",
+    title: "Игра 20: Супер-блиц по всей странице 86",
+    desc: "Какое буквосочетание даёт звук /aɪ/ в словах right, light, fight, high?",
+    type: "choice",
+    prompt: "r___t, l___t, f___t, h___",
+    options: ["igh", "ar", "ir", "ur"],
+    answer: "igh"
+  }
+];
+
+let currentGameIdx = 0;
+let completedGames = new Set();
+let stars = 0;
+
+function addReward(gameId) {
+  if (!completedGames.has(gameId)) {
+    completedGames.add(gameId);
+    stars += 10;
+    document.getElementById('starCount').textContent = stars;
+    document.getElementById('doneCount').textContent = completedGames.size;
+  }
+  playSuccessSfx();
+  renderGrid();
+}
+
+function renderGrid() {
+  const grid = document.getElementById('gamesGrid');
+  grid.innerHTML = '';
+  games.forEach((g, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'g-num-btn' +
+      (idx === currentGameIdx ? ' active' : '') +
+      (completedGames.has(g.id) ? ' completed' : '');
+    btn.textContent = completedGames.has(g.id) ? `${g.id}✓` : g.id;
+    btn.onclick = () => {
+      currentGameIdx = idx;
+      renderGrid();
+      renderGame();
+    };
+    grid.appendChild(btn);
+  });
+}
+
+function renderGame() {
+  const g = games[currentGameIdx];
+  const stage = document.getElementById('stage');
+
+  let html = `
+    <div class="game-card">
+      <div class="game-header">
+        <div class="game-title">${g.title}</div>
+        <span class="sound-tag">${g.sound}</span>
+      </div>
+      <div class="game-desc">${g.desc}</div>
+  `;
+
+  if (g.type === 'choice' || g.type === 'audio_choice') {
+    html += `<div class="prompt-banner">${g.prompt}`;
+    if (g.type === 'audio_choice') {
+      html += `<div style="margin-top:10px;"><button class="btn pink" onclick="speak('${g.sayWord}')">🔊 Послушать слово</button></div>`;
+    } else {
+      const cleanPrompt = g.prompt.replace(/[^a-zA-Z\s',.!?-]/g, '').trim();
+      if (cleanPrompt.length > 2) {
+        html += `<div style="margin-top:8px;"><button class="btn" style="font-size:12px; padding:5px 10px;" onclick="speak('${cleanPrompt.replace(/'/g, "\'")}')">🔊 Озвучить задание</button></div>`;
+      }
+    }
+    html += `</div><div class="options-grid" id="optsBox"></div>`;
+  } else if (g.type === 'ex2_spell') {
+    const items = [
+      { num: 1, icon: "💡", hint: "l _ _ _ t (лампочка / свет)", ans: "light" },
+      { num: 2, icon: "🧶", hint: "c _ _ _ _ t (ковёр)", ans: "carpet" },
+      { num: 3, icon: "👗", hint: "sk _ _ t (юбка)", ans: "skirt" },
+      { num: 4, icon: "🥛", hint: "gl _ _ _ _ s (стаканы)", ans: "glasses" },
+      { num: 5, icon: "👒", hint: "h _ t (шляпа)", ans: "hat" }
+    ];
+    html += `<div id="ex2Rows">`;
+    items.forEach(it => {
+      html += `
+        <div class="spell-row">
+          <span style="font-size:16px; font-weight:800;">${it.num}. ${it.icon} ${it.hint}</span>
+          <div style="display:flex; gap:8px; align-items:center;">
+            <input type="text" class="spell-input" data-ans="${it.ans}" placeholder="впиши слово">
+            <button class="btn" style="padding:6px 10px;" onclick="speak('${it.ans}')">🔊</button>
+          </div>
+        </div>
+      `;
+    });
+    html += `</div><button class="btn green" id="checkEx2SpellBtn">✅ Проверить все 5 слов</button>`;
+  } else if (g.type === 'single_input') {
+    html += `
+      <div class="prompt-banner">${g.prompt}</div>
+      <div style="display:flex; gap:10px; justify-content:center; align-items:center; flex-wrap:wrap;">
+        <input type="text" class="spell-input" id="singleInp" placeholder="Напиши слово...">
+        <button class="btn green" id="checkSingleBtn">✅ Проверить</button>
+        <button class="btn" onclick="speak('${g.answer}')">🔊 Подсказка голосом</button>
+      </div>
+    `;
+  }
+
+  html += `
+      <div class="feedback" id="gameFeedback"></div>
+      <div style="display:flex; justify-content:space-between; margin-top:18px; flex-wrap:wrap; gap:8px;">
+        <button class="btn gray" ${currentGameIdx === 0 ? 'disabled' : ''} onclick="prevGame()">⬅️ Предыдущая игра</button>
+        <button class="btn pink" onclick="nextGame()">${currentGameIdx === games.length - 1 ? '🏅 Открыть сертификат' : 'Следующая игра ➡️'}</button>
+      </div>
+    </div>
+  `;
+
+  stage.innerHTML = html;
+
+  if (g.type === 'choice' || g.type === 'audio_choice') {
+    const box = document.getElementById('optsBox');
+    g.options.forEach(opt => {
+      const card = document.createElement('div');
+      card.className = 'opt-card';
+      card.textContent = opt;
+      card.onclick = () => {
+        const fb = document.getElementById('gameFeedback');
+        const wordToSpeak = opt.replace(/[^\w\s'-]/g, '').trim();
+        if (wordToSpeak) speak(wordToSpeak);
+
+        if (opt === g.answer) {
+          card.classList.add('correct');
+          fb.style.color = '#1e8449';
+          fb.textContent = '🎉 Молодец! Правильно! +10 звёзд!';
+          addReward(g.id);
+        } else {
+          card.classList.add('wrong');
+          fb.style.color = '#c0392b';
+          fb.textContent = '❌ Попробуй ещё раз! Загляни в Шпаргалку (RU), если нужно.';
+          playErrorSfx();
+        }
+      };
+      box.appendChild(card);
+    });
+    if (g.type === 'audio_choice') {
+      setTimeout(() => speak(g.sayWord), 250);
+    }
+  } else if (g.type === 'ex2_spell') {
+    document.getElementById('checkEx2SpellBtn').onclick = () => {
+      const inputs = document.querySelectorAll('#ex2Rows .spell-input');
+      let ok = 0;
+      inputs.forEach(inp => {
+        inp.classList.remove('ok', 'err');
+        if (inp.value.trim().toLowerCase() === inp.dataset.ans) {
+          inp.classList.add('ok');
+          ok++;
+        } else {
+          inp.classList.add('err');
+        }
+      });
+      const fb = document.getElementById('gameFeedback');
+      if (ok === inputs.length) {
+        fb.style.color = '#1e8449';
+        fb.textContent = '🎉 Великолепно! Все 5 слов со страницы 86 написаны без ошибок! +10 звёзд!';
+        addReward(g.id);
+      } else {
+        fb.style.color = '#c0392b';
+        fb.textContent = `Правильно: ${ok} из 5. Исправь красные поля!`;
+        playErrorSfx();
+      }
+    };
+  } else if (g.type === 'single_input') {
+    document.getElementById('checkSingleBtn').onclick = () => {
+      const inp = document.getElementById('singleInp');
+      const fb = document.getElementById('gameFeedback');
+      inp.classList.remove('ok', 'err');
+      if (inp.value.trim().toLowerCase() === g.answer) {
+        inp.classList.add('ok');
+        fb.style.color = '#1e8449';
+        fb.textContent = '🎉 Точно! Это слово carpet (ковёр)! +10 звёзд!';
+        addReward(g.id);
+      } else {
+        inp.classList.add('err');
+        fb.style.color = '#c0392b';
+        fb.textContent = '❌ Не совсем так. Проверь порядок букв!';
+        playErrorSfx();
+      }
+    };
+  }
+}
+
+function prevGame() {
+  if (currentGameIdx > 0) {
+    currentGameIdx--;
+    renderGrid();
+    renderGame();
+  }
+}
+
+function nextGame() {
+  if (currentGameIdx < games.length - 1) {
+    currentGameIdx++;
+    renderGrid();
+    renderGame();
+  } else {
+    openCert();
+  }
+}
+
+// ================= МОДАЛЬНЫЕ ОКНА =================
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+document.getElementById('openCheatBtn').onclick = () => {
+  const box = document.getElementById('cheatContent');
+  box.innerHTML = '';
+  cheatData.forEach(sec => {
+    const div = document.createElement('div');
+    div.className = 'cheat-group';
+
+    let chipsHtml = '';
+    sec.words.forEach(([en, ru]) => {
+      chipsHtml += `<span class="cheat-chip" onclick="speak('${en.replace(/'/g, "\'")}')"><strong>${en}</strong> — ${ru} 🔊</span>`;
+    });
+
+    div.innerHTML = `
+      <div class="cheat-sound">${sec.sound}</div>
+      <div class="cheat-words">${chipsHtml}</div>
+      <div class="cheat-text">
+        <div style="margin-bottom:4px;"><strong>EN:</strong> ${sec.rhymeEn} <button class="btn" style="padding:2px 8px; font-size:11px; margin-left:6px;" onclick="speak(\`${sec.rhymeEn.replace(/[“”]/g, '')}\`)">🔊 Слушать</button></div>
+        <div style="color:#5a6482;"><strong>RU:</strong> ${sec.rhymeRu}</div>
+      </div>
+    `;
+    box.appendChild(div);
+  });
+  document.getElementById('cheatModal').classList.add('open');
+};
+
+document.getElementById('openGiftBtn').onclick = () => {
+  const body = document.getElementById('giftBody');
+  const unlocked = completedGames.size >= 5;
+  body.innerHTML = `
+    <p style="font-size:15px; color:#5a6482;">
+      Пройди хотя бы <strong>5 игр</strong> (набери 50 звёзд), чтобы открыть главный волшебный подарок!
+    </p>
+    <div class="gift-box-big" id="giftEmoji">${unlocked ? '🎁' : '🔒'}</div>
+    <div id="giftReveal" style="margin-top:12px; font-size:17px; font-weight:800; color:#341f97;">
+      ${unlocked ? '👆 Нажми на коробку с подарком, чтобы открыть!' : `Пока набрано ${stars} / 50 звёзд. Продолжай играть!`}
+    </div>
+    <div class="medal-shelf">
+      ${completedGames.size >= 1 ? '<div class="medal-item">🥉 Бронзовый значок (1 игра)</div>' : ''}
+      ${completedGames.size >= 5 ? '<div class="medal-item">🥈 Серебряный значок (5 игр)</div>' : ''}
+      ${completedGames.size >= 10 ? '<div class="medal-item">🥇 Золотой значок (10 игр)</div>' : ''}
+      ${completedGames.size >= 20 ? '<div class="medal-item">👑 Корона Мастера Чтения (20 игр)</div>' : ''}
+    </div>
+  `;
+  if (unlocked) {
+    document.getElementById('giftEmoji').onclick = function() {
+      this.textContent = '🦄✨👑';
+      playSuccessSfx();
+      document.getElementById('giftReveal').innerHTML =
+        '🎉 Ура! Твой приз — <strong>Волшебный Единорог Знаний</strong> и супер-медаль за чтение на английском языке!';
+    };
+  }
+  document.getElementById('giftModal').classList.add('open');
+};
+
+function openCert() {
+  document.getElementById('certStars').textContent = stars;
+  document.getElementById('certGames').textContent = completedGames.size;
+  document.getElementById('certModal').classList.add('open');
+}
+document.getElementById('openCertBtn').onclick = openCert;
+
+renderGrid();
+renderGame();
+</script>
+</body>
+</html>
